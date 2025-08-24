@@ -1,5 +1,6 @@
 import { Request, Response } from "express"
 import { z } from "zod"
+import { hash } from "bcrypt"
 
 class UsersController {
     async create(request: Request, response: Response) {
@@ -11,7 +12,9 @@ class UsersController {
 
         const { name, email, password } = bodySchema.parse(request.body)
 
-        return response.json({ message: "ok" })
+        const hashedPassword = await hash(password, 8);
+
+        return response.json({ message: "ok", hashedPassword })
     }
 }
 
